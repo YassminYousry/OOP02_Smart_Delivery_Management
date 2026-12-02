@@ -5,23 +5,6 @@ namespace Smart_Delivery_Managment_System
     {
         static void Main(string[] args)
         {
-            #region Part 01
-            //DeliveryAddress address1 = new DeliveryAddress("Mansoura", "El Gomhoria St.", 10); //original
-
-            //DeliveryAddress address2 = address1; //copy
-
-            //address2.City = "Cairo";
-            //address2.BuildingNumber = 20;
-            //address2.Street = "Dokki St.";
-
-            //Console.WriteLine("Original Address:");
-            //Console.WriteLine(address1.GetFullAddress()); //10 El Gomhoria St., Mansoura
-
-            //Console.WriteLine();
-
-            //Console.WriteLine("Copied Address:");
-            //Console.WriteLine(address2.GetFullAddress()); // 20 Dokki St., Cairo
-            #endregion
 
             #region Part 02
 

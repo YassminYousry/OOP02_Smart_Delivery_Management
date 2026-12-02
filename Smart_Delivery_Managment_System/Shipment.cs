@@ -4,7 +4,7 @@ using System.Text;
 
 namespace Smart_Delivery_Managment_System
 {
-    public struct Shipment
+    public class Shipment
     {
         #region Fields
         private string trackingCode;

@@ -4,7 +4,7 @@ using System.Text;
 
 namespace Smart_Delivery_Managment_System
 {
-    public struct DeliveryCenter
+    public class DeliveryCenter
     {
         #region Fields
         private Shipment[] shipments;
