@@ -521,16 +521,14 @@ namespace Smart_Delivery_Managment_System
             #endregion
 
             #region Print All Shipments (8)
-
             Console.WriteLine("\n======================================");
             Console.WriteLine($"Delivery Center : {center.CenterName}");
             Console.WriteLine("======================================");
 
             center.PrintAllShipments();
-
             #endregion
 
-            #region Search Using Tracking Code (E & F & G)
+            #region Search for a shipment using the existing tracking code indexer (9)
 
             Shipment foundShipment;
 
@@ -551,6 +549,7 @@ namespace Smart_Delivery_Managment_System
                 $"Shipment found: {foundShipment.TrackingCode} - {foundShipment.Description}");
 
             #endregion
+      
         }
     }
 }
