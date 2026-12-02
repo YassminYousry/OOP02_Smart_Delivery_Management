@@ -549,7 +549,23 @@ namespace Smart_Delivery_Managment_System
                 $"Shipment found: {foundShipment.TrackingCode} - {foundShipment.Description}");
 
             #endregion
-      
+
+            #region Remove one shipment using its tracking code (10)
+
+            Console.Write("\nEnter Tracking Code To Remove: ");
+            string removeCode = Console.ReadLine()!;
+
+            if (center.RemoveShipment(removeCode))
+            {
+                Console.WriteLine("Shipment Removed Successfully.");
+            }
+            else
+            {
+                Console.WriteLine("Shipment Not Found.");
+            }
+
+            #endregion
+
         }
     }
 }
