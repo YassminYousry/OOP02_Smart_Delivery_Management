@@ -9,7 +9,7 @@ namespace Smart_Delivery_Managment_System
         #region Fields
         private string trackingCode;
         private string description;
-        private double weight;
+        private decimal weight;
         private decimal deliveryFee;
         #endregion
 
@@ -30,20 +30,25 @@ namespace Smart_Delivery_Managment_System
             get { return description; }
             set
             {
-                if (!string.IsNullOrWhiteSpace(value))
-                    description = value;
+                if (string.IsNullOrWhiteSpace(value))
+                    throw new ArgumentException("Description cannot be null, empty, or whitespace.");
+
+                description = value;
             }
         }
 
         // public getter and setter for weight
         // Validation: weight must be greater than 0
-        public double Weight
+        public decimal Weight
         {
             get { return weight; }
             set
             {
-                if (value > 0)
-                    weight = value;
+                if (value <= 0)
+                    throw new ArgumentOutOfRangeException(nameof(Weight),
+                        "Weight must be greater than 0.");
+
+                weight = value;
             }
         }
 
@@ -54,8 +59,11 @@ namespace Smart_Delivery_Managment_System
             get { return deliveryFee; }
             private set
             {
-                if (value > 0)
-                    deliveryFee = value;
+                if (value <= 0)
+                    throw new ArgumentOutOfRangeException(nameof(DeliveryFee),
+                        "Delivery fee must be greater than 0.");
+
+                deliveryFee = value;
             }
         }
 
@@ -75,49 +83,52 @@ namespace Smart_Delivery_Managment_System
         // validation: tracking code cannot be null or whitespace or empty
         public Shipment(string trackingCode)
         {
-            this.trackingCode = "Unknown";
+            if (string.IsNullOrWhiteSpace(trackingCode))
+                throw new ArgumentException("Tracking code cannot be null, empty, or whitespace.");
+
+            this.trackingCode = trackingCode;
+
             description = "Unknown";
             weight = 1;
             deliveryFee = 50;
             Destination = new DeliveryAddress("Unknown", "Unknown", 1);
-
-            if (!string.IsNullOrWhiteSpace(trackingCode))
-                this.trackingCode = trackingCode;
         }
 
         // Constructor with all properties
         // validation: tracking code and description cannot be null or whitespace or empty, weight and delivery fee must be greater than 0
-        public Shipment(string trackingCode,
-                        string description,
-                        double weight,
-                        decimal deliveryFee,
-                        DeliveryAddress destination)
+        public Shipment(
+                         string trackingCode,
+                         string description,
+                         decimal weight,
+                         decimal deliveryFee,
+                         DeliveryAddress destination)
         {
-            this.trackingCode = "Unknown";
-            this.description = "Unknown";
-            this.weight = 1;
-            this.deliveryFee = 50;
+            if (string.IsNullOrWhiteSpace(trackingCode))
+                throw new ArgumentException("Tracking code cannot be null, empty, or whitespace.");
+
+            this.trackingCode = trackingCode;
+
+            Description = description;
+            Weight = weight;
+
+            if (deliveryFee <= 0)
+                throw new ArgumentOutOfRangeException(nameof(deliveryFee),
+                    "Delivery fee must be greater than 0.");
+
+            DeliveryFee = deliveryFee;
+
             Destination = destination;
-
-            if (!string.IsNullOrWhiteSpace(trackingCode))
-                this.trackingCode = trackingCode;
-
-            if (!string.IsNullOrWhiteSpace(description))
-                this.description = description;
-
-            if (weight > 0)
-                this.weight = weight;
-
-            if (deliveryFee > 0)
-                this.deliveryFee = deliveryFee;
         }
         #endregion
 
         #region Methods
         public void UpdateDeliveryFee(decimal newFee)
         {
-            if (newFee > 0)
-                DeliveryFee = newFee;
+            if (newFee <= 0)
+                throw new ArgumentOutOfRangeException(nameof(newFee),
+                    "Delivery fee must be greater than 0.");
+
+            DeliveryFee = newFee;
         }
 
         public void PrintShipment()

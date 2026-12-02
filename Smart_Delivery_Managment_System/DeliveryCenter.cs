@@ -39,7 +39,7 @@ namespace Smart_Delivery_Managment_System
         }
 
         // String Indexer
-        public Shipment this[string trackingCode]
+        public Shipment? this[string trackingCode]
         {
             get
             {
@@ -65,6 +65,22 @@ namespace Smart_Delivery_Managment_System
 
             return true;
         }
+
+        public bool ContainsTrackingCode(string trackingCode)
+        {
+            for (int i = 0; i < count; i++)
+            {
+                if (shipments[i].TrackingCode.Equals(
+                    trackingCode,
+                    StringComparison.OrdinalIgnoreCase))
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
         #endregion
     }
 }
