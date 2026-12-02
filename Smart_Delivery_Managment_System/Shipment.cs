@@ -68,11 +68,11 @@ namespace Smart_Delivery_Managment_System
         }
 
         // Calculated property
-        public decimal EstimatedCost
+        public virtual decimal EstimatedCost
         {
             get
             {
-                return DeliveryFee + (decimal)(Weight * 5);
+                return DeliveryFee + (Weight * 5);
             }
         }
         #endregion
