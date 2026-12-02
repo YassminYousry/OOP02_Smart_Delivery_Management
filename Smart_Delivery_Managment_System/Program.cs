@@ -6,7 +6,7 @@ namespace Smart_Delivery_Managment_System
         static void Main(string[] args)
         {
 
-            #region Create Delivery Center (1 &2)
+            #region Create Delivery Center (1 & 2)
             string centerName;
 
             do
@@ -520,22 +520,13 @@ namespace Smart_Delivery_Managment_System
             }
             #endregion
 
-            #region Print All Shipments Using Integer Indexer (D)
+            #region Print All Shipments (8)
 
-            Console.WriteLine("\n--- All Shipments ---");
+            Console.WriteLine("\n======================================");
+            Console.WriteLine($"Delivery Center : {center.CenterName}");
+            Console.WriteLine("======================================");
 
-            for (int i = 0; i < 3; i++)
-            {
-                if (center[i] != null)
-                {
-                    center[i].PrintShipment();
-                    Console.WriteLine();
-                }
-                else
-                {
-                    Console.WriteLine($"Shipment {i + 1} does not exist.");
-                }
-            }
+            center.PrintAllShipments();
 
             #endregion
 
