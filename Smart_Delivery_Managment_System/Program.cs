@@ -566,6 +566,16 @@ namespace Smart_Delivery_Managment_System
 
             #endregion
 
+            #region Print the Remaining Shipments (11)
+
+            Console.WriteLine("\n======================================");
+            Console.WriteLine("Remaining Shipments");
+            Console.WriteLine("======================================");
+
+            center.PrintAllShipments();
+
+            #endregion
+
         }
     }
 }
